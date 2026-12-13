@@ -20,7 +20,7 @@ Pages.
 сборки.
 
 ```
-website/
+docs/
   index.html … about.html   пять публичных страниц
   demo.html                 демонстрация интерфейса (по прямой ссылке)
   assets/css/style.css      оформление сайта, адаптивность
@@ -90,15 +90,13 @@ HTML-файлах. При переезде под другой домен зам
 
 ## Как опубликовать
 
-1. Создайте репозиторий на GitHub и загрузите проект (папка `website` должна
-   попасть в репозиторий).
-2. В репозитории: **Settings → Pages → Build and deployment → Source:
-   GitHub Actions**.
-3. Сделайте push в `main` — workflow `.github/workflows/pages.yml` соберёт и
-   опубликует сайт.
+1. Репозиторий на GitHub: папка `docs/` уже в нём.
+2. **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
+   ветка `main`, папка `/docs`.
+3. Push в `main` обновляет сайт автоматически; `.nojekyll` отключает Jekyll.
 4. Адрес будет вида `https://<ник>.github.io/<репозиторий>/`.
 
-Сайт обновляется автоматически при изменениях в `website/`.
+Сайт обновляется автоматически при изменениях в `docs/`.
 
 ## Файлы для скачивания
 
