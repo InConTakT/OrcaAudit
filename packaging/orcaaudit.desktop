@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=OrcaAudit
+Name[ru]=OrcaAudit
+GenericName=Network Security Audit
+GenericName[ru]=Проверка безопасности сети
+Comment=Audit networks and web applications: ports, protocols, Wi-Fi and findings
+Comment[ru]=Проверка сетей и веб-приложений: порты, протоколы, Wi-Fi и находки
+Exec=OrcaAudit
+Icon=orcaaudit
+Terminal=false
+Categories=Network;Security;
+Keywords=security;network;scanner;audit;wifi;
+StartupNotify=true
+StartupWMClass=OrcaAudit

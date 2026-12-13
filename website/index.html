@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="home.metaTitle">OrcaAudit: аудит сети и веб-приложений</title>
+  <meta name="description" data-i18n-content="home.metaDesc" content="Приложение на C++ и Qt 6: порты, DNS, SNMP, SMB, TLS, Web, Wi-Fi и Bluetooth. Windows и Linux.">
+  <meta name="theme-color" content="#F2EFE6">
+  <script>
+    (function () {
+      try {
+        var k = "orcaaudit-theme";
+        var q = new URLSearchParams(location.search).get("theme");
+        var s = localStorage.getItem(k);
+        var dark = q === "dark" || (q !== "light" && (s === "dark" || (!s && window.matchMedia("(prefers-color-scheme: dark)").matches)));
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", dark ? "#121417" : "#F2EFE6");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://InConTakT.github.io/OrcaAudit/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OrcaAudit">
+  <meta property="og:description" content="Аудит сети и веб-приложений на C++ и Qt 6. Windows и Linux.">
+  <meta property="og:image" content="https://InConTakT.github.io/OrcaAudit/assets/img/og.png">
+  <meta property="og:url" content="https://InConTakT.github.io/OrcaAudit/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://InConTakT.github.io/OrcaAudit/assets/img/og.png">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/golos-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts-site.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon.png" alt="" width="30" height="30">
+        <span class="brand-name">OrcaAudit</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация" data-i18n-aria="a11y.nav">
+        <a href="index.html" aria-current="page" data-i18n="nav.home">Главная</a>
+        <a href="features.html" data-i18n="nav.features">Возможности</a>
+        <a href="download.html" data-i18n="nav.download">Загрузка</a>
+        <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        <a href="about.html" data-i18n="nav.about">О проекте</a>
+        <div class="lang" role="group" aria-label="Язык" data-i18n-aria="a11y.lang">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Тёмная тема" title="Тёмная тема">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button class="burger" type="button" aria-label="Меню" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cover">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <p class="cover-meta" data-i18n="home.eyebrow">Windows 10/11 · Linux</p>
+          <h1>Orca<span class="brand-mark">Audit</span></h1>
+          <p class="cover-tag" data-i18n="home.tagline">Аудит сети и веб-приложений</p>
+          <p class="cover-lead" data-i18n="home.lead">Порты, DNS, SNMP, SMB, TLS, Web, Wi-Fi, Bluetooth. Один журнал находок, экспорт в TXT, HTML и JSON.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="download.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              <span data-i18n="home.ctaDl">Скачать</span>
+            </a>
+            <a class="btn btn-ghost" href="features.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h8"/><path d="M13 12h8"/><path d="M13 19h8"/><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/></svg>
+              <span data-i18n="home.ctaFeat">Разделы</span>
+            </a>
+          </div>
+        </div>
+
+        <figure class="cover-media">
+          <div class="shot-frame">
+            <img src="assets/img/app.png" data-i18n-alt="home.shotAlt" alt="Окно OrcaAudit: главное меню" width="1936" height="870" fetchpriority="high" decoding="async">
+          </div>
+          <figcaption class="shot-cap" data-i18n="home.shotCap">Главное окно: девять разделов, сводка по цели, радар.</figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap">
+        <dl class="spec-strip">
+          <div><dt data-i18n="home.spec1l">Платформы</dt><dd data-i18n="home.spec1v">Windows 10/11 · Linux</dd></div>
+          <div><dt data-i18n="home.spec2l">Стек</dt><dd data-i18n="home.spec2v">C++17 · Qt 6</dd></div>
+          <div><dt data-i18n="home.spec3l">Размер</dt><dd data-i18n="home.spec3v">39,9 МБ · один exe</dd></div>
+          <div><dt data-i18n="home.spec4l">Лицензия</dt><dd data-i18n="home.spec4v">GPL-3.0-or-later</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap band-grid">
+        <header class="band-head">
+          <p class="mono-label" data-i18n="home.capKicker">Разделы</p>
+          <h2 data-i18n="home.capTitle">Шесть групп проверок</h2>
+          <p class="lead" data-i18n="home.capLead">Найденное из всех разделов попадает в общий журнал.</p>
+          <a class="link-arrow band-more" href="features.html">
+            <span data-i18n="home.capMore">Все разделы</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </header>
+
+        <div class="cap-grid">
+          <a class="cap" href="features.html#scan">
+            <span class="cap-num">01</span>
+            <h3 data-i18n="home.cap1t">Сканирование</h3>
+            <span class="cap-go" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <p data-i18n="home.cap1d">TCP, UDP, SYN. Цель: localhost, IP, домен, CIDR, диапазон, @файл.</p>
+          </a>
+          <a class="cap" href="features.html#protocols">
+            <span class="cap-num">02</span>
+            <h3 data-i18n="home.cap2t">Протоколы</h3>
+            <span class="cap-go" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <p data-i18n="home.cap2d">DNS, SNMP, SMB, TLS и трассировка.</p>
+          </a>
+          <a class="cap" href="features.html#web">
+            <span class="cap-num">03</span>
+            <h3 data-i18n="home.cap3t">Web</h3>
+            <span class="cap-go" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <p data-i18n="home.cap3d">Прокси, повтор запросов, перебор нагрузок, декодер.</p>
+          </a>
+          <a class="cap" href="features.html#wireless">
+            <span class="cap-num">04</span>
+            <h3 data-i18n="home.cap4t">Wi-Fi и Bluetooth</h3>
+            <span class="cap-go" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <p data-i18n="home.cap4d">Сети и устройства вокруг, включая скрытые точки доступа.</p>
+          </a>
+          <a class="cap" href="features.html#rules">
+            <span class="cap-num">05</span>
+            <h3 data-i18n="home.cap5t">Правила и плагины</h3>
+            <span class="cap-go" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <p data-i18n="home.cap5d">Встроенные и свои правила, внешние DLL и SO.</p>
+          </a>
+          <a class="cap" href="features.html#reports">
+            <span class="cap-num">06</span>
+            <h3 data-i18n="home.cap6t">Находки и отчёты</h3>
+            <span class="cap-go" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span>
+            <p data-i18n="home.cap6d">Риск, объяснение, исправление. TXT, HTML, JSON.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt">
+      <div class="wrap band-grid">
+        <header class="band-head">
+          <p class="mono-label" data-i18n="home.platKicker">Платформы</p>
+          <h2 data-i18n="home.platTitle">Windows и Linux</h2>
+          <p class="lead" data-i18n="home.platLead">Без Wine: exe для Windows, системный Qt 6 и RPM для Linux.</p>
+        </header>
+
+        <div class="plat-band">
+          <article class="plat">
+            <span class="plat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg></span>
+            <h3 data-i18n="home.winT">Windows</h3>
+            <p data-i18n="home.winD">Портативный exe или установщик. Qt и библиотеки внутри.</p>
+            <div class="plat-actions">
+              <a class="btn btn-ghost btn-sm" href="download.html#win">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span data-i18n="home.winB">Скачать для Windows</span>
+              </a>
+            </div>
+          </article>
+          <article class="plat">
+            <span class="plat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg></span>
+            <h3 data-i18n="home.linuxT">Linux</h3>
+            <p data-i18n="home.linuxD">ROSA, Fedora, Mageia, Debian, Ubuntu. RPM ставит /usr/bin/OrcaAudit и ярлык в меню.</p>
+            <div class="plat-actions">
+              <a class="btn btn-ghost btn-sm" href="download.html#linux">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+                <span data-i18n="home.linuxB">Скачать для Linux</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-section">
+      <div class="wrap">
+        <div class="release">
+          <div class="release-head">
+            <p class="mono-label" data-i18n="home.ctaKicker">Загрузка</p>
+            <h2 data-i18n="home.ctaTitle">Скачать 1.0.0</h2>
+          </div>
+          <div class="release-actions">
+            <a class="btn btn-accent" href="download.html#win">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              <span data-i18n="home.ctaWin">Установщик Windows · 12,8 МБ</span>
+            </a>
+            <a class="btn btn-outline" href="download.html#linux">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 19h8"/><path d="m4 17 6-6-6-6"/></svg>
+              <span data-i18n="home.ctaLinux">Архив для Linux · 0,5 МБ</span>
+            </a>
+          </div>
+          <a class="link-arrow link-on-ink release-all" href="download.html">
+            <span data-i18n="home.ctaAll">Все файлы и контрольные суммы</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="foot-brand" href="index.html">
+        <img src="assets/img/icon.png" alt="" width="26" height="26">OrcaAudit
+      </a>
+      <nav class="foot-nav" aria-label="OrcaAudit">
+        <a href="features.html" data-i18n="nav.features">Возможности</a>
+        <a href="download.html" data-i18n="nav.download">Загрузка</a>
+        <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        <a href="about.html" data-i18n="nav.about">О проекте</a>
+      </nav>
+      <p class="copyright">
+        <span>© 2026 OrcaAudit</span>
+        <span>GPL-3.0-or-later</span>
+        <span>C++17 · Qt 6</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/texts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

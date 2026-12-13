@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="feat.metaTitle">Возможности OrcaAudit</title>
+  <meta name="description" data-i18n-content="feat.metaDesc" content="Сканирование портов, DNS, SNMP, SMB, TLS, Web, Wi-Fi, Bluetooth, правила, плагины и отчёты.">
+  <meta name="theme-color" content="#F2EFE6">
+  <script>
+    (function () {
+      try {
+        var k = "orcaaudit-theme";
+        var q = new URLSearchParams(location.search).get("theme");
+        var s = localStorage.getItem(k);
+        var dark = q === "dark" || (q !== "light" && (s === "dark" || (!s && window.matchMedia("(prefers-color-scheme: dark)").matches)));
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", dark ? "#121417" : "#F2EFE6");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://InConTakT.github.io/OrcaAudit/features.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OrcaAudit: возможности">
+  <meta property="og:description" content="Сканирование, протоколы, Web, Wi-Fi и Bluetooth, правила, плагины и отчёты.">
+  <meta property="og:image" content="https://InConTakT.github.io/OrcaAudit/assets/img/og.png">
+  <meta property="og:url" content="https://InConTakT.github.io/OrcaAudit/features.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://InConTakT.github.io/OrcaAudit/assets/img/og.png">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/golos-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts-site.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="features">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon.png" alt="" width="30" height="30">
+        <span class="brand-name">OrcaAudit</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация" data-i18n-aria="a11y.nav">
+        <a href="index.html" data-i18n="nav.home">Главная</a>
+        <a href="features.html" aria-current="page" data-i18n="nav.features">Возможности</a>
+        <a href="download.html" data-i18n="nav.download">Загрузка</a>
+        <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        <a href="about.html" data-i18n="nav.about">О проекте</a>
+        <div class="lang" role="group" aria-label="Язык" data-i18n-aria="a11y.lang">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Тёмная тема" title="Тёмная тема">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button class="burger" type="button" aria-label="Меню" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-grid page-hero-grid--split">
+        <div>
+          <p class="mono-label" data-i18n="feat.kicker">Возможности</p>
+          <h1 data-i18n="feat.title">Шесть групп проверок</h1>
+        </div>
+        <nav class="page-index" aria-label="Содержание страницы" data-i18n-aria="a11y.toc">
+          <a href="#scan" data-i18n="feat.t1">Сканирование</a>
+          <a href="#protocols" data-i18n="feat.t2">Протоколы</a>
+          <a href="#web" data-i18n="feat.t3">Web</a>
+          <a href="#wireless" data-i18n="feat.t4">Wi-Fi и Bluetooth</a>
+          <a href="#rules" data-i18n="feat.t5">Правила и плагины</a>
+          <a href="#reports" data-i18n="feat.t6">Находки и отчёты</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="feat-section" id="scan">
+      <div class="wrap feat-block">
+        <header class="feat-head">
+          <span class="feat-num">01</span>
+          <span class="feat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62a10 10 0 1 0 19.02-1.27"/><path d="M16.24 7.76a6 6 0 1 0-8.01 8.91"/><path d="M12 18h.01"/><path d="M17.99 11.66a6 6 0 0 1-2.22 5.01"/><circle cx="12" cy="12" r="2"/><path d="m13.41 10.59 5.66-5.66"/></svg></span>
+          <h2 data-i18n="feat.t1">Сканирование</h2>
+        </header>
+        <div class="feat-body">
+          <ul class="feat-list">
+            <li data-i18n="feat.f1l1">Цель: localhost, IP, домен, CIDR, диапазон, @файл.</li>
+            <li data-i18n="feat.f1l2">TCP connect, UDP и SYN. SYN требует root или CAP_NET_RAW.</li>
+            <li data-i18n="feat.f1l3">ОС по TTL, баннеры и версии сервисов.</li>
+            <li data-i18n="feat.f1l4">Прогресс в реальном времени, отмена.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-section" id="protocols">
+      <div class="wrap feat-block">
+        <header class="feat-head">
+          <span class="feat-num">02</span>
+          <span class="feat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="16" y="16" width="6" height="6" rx="1"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="9" y="2" width="6" height="6" rx="1"/><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"/><path d="M12 12V8"/></svg></span>
+          <h2 data-i18n="feat.t2">Протоколы</h2>
+        </header>
+        <div class="feat-body">
+          <ul class="feat-list">
+            <li data-i18n="feat.f2l1">DNS: A, AAAA, MX, TXT, NS, CNAME.</li>
+            <li data-i18n="feat.f2l2">SNMP: обход OID, sysDescr, таблицы.</li>
+            <li data-i18n="feat.f2l3">TLS: цепочка, срок, протоколы, шифры.</li>
+            <li data-i18n="feat.f2l4">Трассировка: ICMP-путь с временем по шагам.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-section" id="web">
+      <div class="wrap feat-block">
+        <header class="feat-head">
+          <span class="feat-num">03</span>
+          <span class="feat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></span>
+          <h2 data-i18n="feat.t3">Web</h2>
+        </header>
+        <div class="feat-body">
+          <ul class="feat-list">
+            <li data-i18n="feat.f3l1">HTTP/HTTPS-прокси. HTTPS остаётся прозрачным туннелем.</li>
+            <li data-i18n="feat.f3l2">Повтор запросов: метод, заголовки, тело.</li>
+            <li data-i18n="feat.f3l3">Перебор нагрузок по словарю.</li>
+            <li data-i18n="feat.f3l4">Декодер URL, Base64, hex, HTML-сущностей.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-section" id="wireless">
+      <div class="wrap feat-block">
+        <header class="feat-head">
+          <span class="feat-num">04</span>
+          <span class="feat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.859a10 10 0 0 1 14 0"/><path d="M8.5 16.429a5 5 0 0 1 7 0"/></svg></span>
+          <h2 data-i18n="feat.t4">Wi-Fi и Bluetooth</h2>
+        </header>
+        <div class="feat-body">
+          <ul class="feat-list">
+            <li data-i18n="feat.f4l1">Wi-Fi: SSID, BSSID, канал, частота, сигнал, защита.</li>
+            <li data-i18n="feat.f4l2">Скрытые сети: маяки точек доступа и сохранённые профили.</li>
+            <li data-i18n="feat.f4l3">Bluetooth: имя, адрес, RSSI, класс, спаренные устройства.</li>
+            <li data-i18n="feat.f4l4">Windows: системные API. Linux: NetworkManager, iw, BlueZ.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-section" id="rules">
+      <div class="wrap feat-block">
+        <header class="feat-head">
+          <span class="feat-num">05</span>
+          <span class="feat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h2 data-i18n="feat.t5">Правила и плагины</h2>
+        </header>
+        <div class="feat-body">
+          <ul class="feat-list">
+            <li data-i18n="feat.f5l1">Встроенные: привилегированные порты, Redis и Memcached без пароля, открытый SNMP, устаревшие баннеры.</li>
+            <li data-i18n="feat.f5l2">Свои правила: порт, условие, регулярное выражение, важность.</li>
+            <li data-i18n="feat.f5l3">Импорт и экспорт наборов правил.</li>
+            <li data-i18n="feat.f5l4">Внешние плагины DLL и SO, пример в examples.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="feat-section" id="reports">
+      <div class="wrap feat-block">
+        <header class="feat-head">
+          <span class="feat-num">06</span>
+          <span class="feat-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></span>
+          <h2 data-i18n="feat.t6">Находки и отчёты</h2>
+        </header>
+        <div class="feat-body">
+          <ul class="feat-list">
+            <li data-i18n="feat.f6l1">Риск, объяснение, совет по исправлению.</li>
+            <li data-i18n="feat.f6l2">Экспорт в TXT, HTML, JSON на русском и английском.</li>
+            <li data-i18n="feat.f6l3">История в SQLite, журнал событий рядом с программой.</li>
+            <li data-i18n="feat.f6l4">Один список находок для всех разделов.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="release-section">
+      <div class="wrap">
+        <div class="release">
+          <div class="release-head">
+            <p class="mono-label" data-i18n="home.ctaKicker">Загрузка</p>
+            <h2 data-i18n="feat.ctaTitle">Скачать 1.0.0</h2>
+          </div>
+          <div class="release-actions">
+            <a class="btn btn-accent" href="download.html">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>
+              <span data-i18n="feat.ctaBtn">Скачать OrcaAudit</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="foot-brand" href="index.html">
+        <img src="assets/img/icon.png" alt="" width="26" height="26">OrcaAudit
+      </a>
+      <nav class="foot-nav" aria-label="OrcaAudit">
+        <a href="features.html" data-i18n="nav.features">Возможности</a>
+        <a href="download.html" data-i18n="nav.download">Загрузка</a>
+        <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        <a href="about.html" data-i18n="nav.about">О проекте</a>
+      </nav>
+      <p class="copyright">
+        <span>© 2026 OrcaAudit</span>
+        <span>GPL-3.0-or-later</span>
+        <span>C++17 · Qt 6</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/texts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

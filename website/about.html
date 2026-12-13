@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="about.metaTitle">О проекте OrcaAudit</title>
+  <meta name="description" data-i18n-content="about.metaDesc" content="OrcaAudit: открытый инструмент для аудита сетей и веб-приложений на C++ и Qt 6. GPL-3.0-or-later.">
+  <meta name="theme-color" content="#F2EFE6">
+  <script>
+    (function () {
+      try {
+        var k = "orcaaudit-theme";
+        var q = new URLSearchParams(location.search).get("theme");
+        var s = localStorage.getItem(k);
+        var dark = q === "dark" || (q !== "light" && (s === "dark" || (!s && window.matchMedia("(prefers-color-scheme: dark)").matches)));
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", dark ? "#121417" : "#F2EFE6");
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="canonical" href="https://InConTakT.github.io/OrcaAudit/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="OrcaAudit: о проекте">
+  <meta property="og:description" content="Открытый инструмент на C++ и Qt 6 для аудита сетей и веб-приложений.">
+  <meta property="og:image" content="https://InConTakT.github.io/OrcaAudit/assets/img/og.png">
+  <meta property="og:url" content="https://InConTakT.github.io/OrcaAudit/about.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://InConTakT.github.io/OrcaAudit/assets/img/og.png">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="preload" href="assets/fonts/golos-var-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/golos-var-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-400-700-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/literata-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts-site.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="about">
+  <a class="skip" href="#main" data-i18n="a11y.skip">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="assets/img/icon.png" alt="" width="30" height="30">
+        <span class="brand-name">OrcaAudit</span>
+        <span class="brand-ver">v1.0.0</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Основная навигация" data-i18n-aria="a11y.nav">
+        <a href="index.html" data-i18n="nav.home">Главная</a>
+        <a href="features.html" data-i18n="nav.features">Возможности</a>
+        <a href="download.html" data-i18n="nav.download">Загрузка</a>
+        <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        <a href="about.html" aria-current="page" data-i18n="nav.about">О проекте</a>
+        <div class="lang" role="group" aria-label="Язык" data-i18n-aria="a11y.lang">
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Тёмная тема" title="Тёмная тема">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      </button>
+      <button class="burger" type="button" aria-label="Меню" data-i18n-aria="a11y.menu" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="wrap page-hero-grid page-hero-grid--split">
+        <div>
+          <p class="mono-label" data-i18n="about.kicker">О проекте</p>
+          <h1>Orca<span class="brand-mark">Audit</span></h1>
+          <p class="lead" data-i18n="about.lead">Открытый инструмент для проверки сетей и веб-приложений. C++17, Qt 6, GPL-3.0-or-later.</p>
+          <p class="hero-note" data-i18n="about.p2">HTTPS не расшифровывается, эксплойтов нет. Только системы, на которые есть разрешение.</p>
+        </div>
+        <nav class="page-index" aria-label="Содержание страницы" data-i18n-aria="a11y.toc">
+          <a href="#principles" data-i18n="about.prKicker">Принципы</a>
+          <a href="#stack" data-i18n="about.stackTitle">Технологии</a>
+          <a href="#license" data-i18n="about.licTitle">Лицензия</a>
+          <a href="#links" data-i18n="about.linksTitle">Ссылки</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band" id="principles">
+      <div class="wrap band-grid">
+        <header class="band-head">
+          <p class="mono-label" data-i18n="about.prKicker">Принципы</p>
+          <h2 data-i18n="about.prTitle">Устройство</h2>
+        </header>
+
+        <div class="ledger">
+          <article class="ledger-row">
+            <span class="ledger-num" aria-hidden="true">01</span>
+            <div>
+              <h3 data-i18n="about.pr1t">Свой код</h3>
+              <p data-i18n="about.pr1d">Сканер, протоколы и проверки внутри. Windows-сборка без внешних зависимостей.</p>
+            </div>
+          </article>
+          <article class="ledger-row">
+            <span class="ledger-num" aria-hidden="true">02</span>
+            <div>
+              <h3 data-i18n="about.pr2t">Одна кодовая база</h3>
+              <p data-i18n="about.pr2d">Windows и Linux используют одни исходники.</p>
+            </div>
+          </article>
+          <article class="ledger-row">
+            <span class="ledger-num" aria-hidden="true">03</span>
+            <div>
+              <h3 data-i18n="about.pr3t">GPL-3.0-or-later</h3>
+              <p data-i18n="about.pr3d">Изучать, собирать, менять.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="stack">
+      <div class="wrap band-grid">
+        <header class="band-head">
+          <h2 data-i18n="about.stackTitle">Технологии</h2>
+        </header>
+        <ul class="stack-chips">
+          <li>C++17</li>
+          <li>Qt 6 Widgets</li>
+          <li>CMake</li>
+          <li>BSD sockets</li>
+          <li>SQLite</li>
+          <li>GPL-3.0-or-later</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap split-2">
+        <div id="license">
+          <h2 data-i18n="about.licTitle">Лицензия</h2>
+          <p class="lead" data-i18n="about.licP">GNU General Public License v3.0 или более поздняя. Без гарантий.</p>
+          <p class="link-row">
+            <a class="btn btn-ghost btn-sm" href="LICENSE.txt">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="m19 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M3 7h1a17 17 0 0 0 8-2 17 17 0 0 0 8 2h1"/><path d="m5 8 3 8a5 5 0 0 1-6 0zV7"/><path d="M7 21h10"/></svg>
+              <span data-i18n="about.licBtn">Текст лицензии</span>
+            </a>
+          </p>
+        </div>
+        <div id="links">
+          <h2 data-i18n="about.linksTitle">Ссылки</h2>
+          <ul class="link-list">
+            <li>
+              <a class="link-arrow" href="docs.html">
+                <span data-i18n="about.guide">Документация</span>
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="foot-brand" href="index.html">
+        <img src="assets/img/icon.png" alt="" width="26" height="26">OrcaAudit
+      </a>
+      <nav class="foot-nav" aria-label="OrcaAudit">
+        <a href="features.html" data-i18n="nav.features">Возможности</a>
+        <a href="download.html" data-i18n="nav.download">Загрузка</a>
+        <a href="docs.html" data-i18n="nav.docs">Документация</a>
+        <a href="about.html" data-i18n="nav.about">О проекте</a>
+      </nav>
+      <p class="copyright">
+        <span>© 2026 OrcaAudit</span>
+        <span>GPL-3.0-or-later</span>
+        <span>C++17 · Qt 6</span>
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/texts.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

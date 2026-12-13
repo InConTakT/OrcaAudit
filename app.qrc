@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="icon.png">resources/icon.png</file>
+        <file alias="translations/orcaaudit_en.qm">translations/orcaaudit_en.qm</file>
+        <file alias="translations/orcaaudit_ru.qm">translations/orcaaudit_ru.qm</file>
+    </qresource>
+</RCC>

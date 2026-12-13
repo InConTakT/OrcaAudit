@@ -1,0 +1,17 @@
+* text=auto
+
+# Linux-скрипты и файлы пакета должны оставаться с переводами строк LF.
+*.sh      text eol=lf
+*.desktop text eol=lf
+*.spec    text eol=lf
+
+# Windows-скрипты и установщик — CRLF.
+*.bat     text eol=crlf
+*.nsi     text eol=crlf
+*.rc      text eol=crlf
+
+# Двоичные ресурсы не трогаем.
+*.png     binary
+*.ico     binary
+*.qm      binary
+*.exe     binary

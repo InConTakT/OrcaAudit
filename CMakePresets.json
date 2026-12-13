@@ -1,0 +1,34 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "msys2-mingw64-debug",
+      "displayName": "MSYS2 MinGW 64-bit · Debug",
+      "generator": "MinGW Makefiles",
+      "binaryDir": "${sourceDir}/build-clion/debug",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_MAKE_PROGRAM": "C:/msys64/mingw64/bin/mingw32-make.exe",
+        "CMAKE_CXX_COMPILER": "C:/msys64/mingw64/bin/g++.exe",
+        "CMAKE_RC_COMPILER": "C:/msys64/mingw64/bin/windres.exe",
+        "CMAKE_PREFIX_PATH": "C:/msys64/mingw64"
+      },
+      "environment": {
+        "PATH": "C:/msys64/mingw64/bin;C:/msys64/usr/bin;$penv{PATH}"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "msys2-mingw64-debug",
+      "displayName": "Build · Debug",
+      "configurePreset": "msys2-mingw64-debug",
+      "jobs": 4
+    }
+  ]
+}

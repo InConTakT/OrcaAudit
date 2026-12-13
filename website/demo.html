@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrcaAudit — демонстрация интерфейса</title>
+  <meta name="description" content="Интерактивная демонстрация интерфейса OrcaAudit: сканирование, протоколы, Web, Wi-Fi, лаборатория, правила, плагины и находки.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#070A12">
+  <link rel="icon" href="assets/img/icon.png">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/demo.css">
+</head>
+<body class="demo-page">
+
+  <div class="demo-bar">
+    <strong>OrcaAudit</strong>
+    <span class="tagline">демонстрация интерфейса · данные показательные</span>
+    <span class="spacer"></span>
+    <span>v1.0.0</span>
+    <a href="index.html">← Вернуться на сайт</a>
+  </div>
+
+  <div class="demo-app">
+
+    <!-- ── Верхняя панель приложения ─────────────────────── -->
+    <header class="app-top">
+      <div class="app-brand">
+        <img src="assets/img/icon.png" alt="" width="26" height="26">
+        <b>OrcaAudit</b>
+      </div>
+
+      <nav class="app-nav" id="appNav" aria-label="Разделы приложения">
+        <button class="nav-btn is-active" type="button" data-screen="dashboard" aria-current="page">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Главное меню</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="scan">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12 18.5 5.5"/></svg>
+          <span>Сканирование</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="protocols">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>
+          <span>Протоколы</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="web">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.4 3 14.6 0 18M12 3c-3 3.4-3 14.6 0 18"/></svg>
+          <span>Web</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="wireless">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2.5 8.8a15 15 0 0 1 19 0"/><path d="M5.6 12.2a10.5 10.5 0 0 1 12.8 0"/><path d="M8.7 15.6a6 6 0 0 1 6.6 0"/><circle cx="12" cy="19" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Wi-Fi / BT</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="lab">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6.2L4.6 19a2 2 0 0 0 1.7 3h11.4a2 2 0 0 0 1.7-3L14 9.2V3"/><path d="M7.5 15h9"/></svg>
+          <span>Лаборатория</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="rules">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.2 3 7.4 7 9 4-1.6 7-4.8 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Правила</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="plugins">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h4v2.6a2.4 2.4 0 1 0 4 0V3h4v6h-2.6a2.4 2.4 0 1 0 0 4H21v8h-8v-2.6a2.4 2.4 0 1 0-4 0V21H3v-6h2.6a2.4 2.4 0 1 0 0-4H3V3h6"/></svg>
+          <span>Плагины</span>
+        </button>
+        <button class="nav-btn" type="button" data-screen="findings">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2.6 20.2h18.8L12 3Z"/><path d="M12 9v5"/><circle cx="12" cy="17.6" r="1" fill="currentColor" stroke="none"/></svg>
+          <span>Находки</span>
+        </button>
+      </nav>
+
+      <div class="app-actions">
+        <div class="menu-wrap">
+          <button class="btn ghost" type="button" id="menuBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menuPop">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+            <span class="label">Меню</span>
+          </button>
+          <div class="menu-pop" id="menuPop" hidden>
+            <button type="button" data-menu="export">Экспортировать отчёт</button>
+            <button type="button" data-menu="history">История сканирований</button>
+            <button type="button" data-menu="workspace">Сохранить workspace</button>
+            <hr>
+            <button type="button" data-menu="log">Показать журнал <span class="key">Ctrl+L</span></button>
+            <button type="button" data-menu="settings">Параметры… <span class="key">Ctrl+,</span></button>
+            <hr>
+            <button type="button" data-menu="about">О программе</button>
+            <button type="button" data-menu="site">На сайт проекта</button>
+          </div>
+        </div>
+        <button class="btn primary" type="button" id="exportBtn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m8 10 4 4 4-4"/><path d="M4 17v3h16v-3"/></svg>
+          <span class="label">Экспорт отчёта</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- ── Рабочая область ───────────────────────────────── -->
+    <div class="app-work">
+      <h1 class="crumb" id="crumb">OrcaAudit / Главное меню</h1>
+
+      <div class="screens">
+
+        <!-- ═══ Главное меню ═══════════════════════════════ -->
+        <section class="screen is-active" id="screen-dashboard" data-title="Главное меню" data-crumb="OrcaAudit / Главное меню" aria-label="Главное меню">
+          <div class="hero">
+            <div class="hero-text">
+              <h1>Главное меню</h1>
+              <p>Риск, находки и открытые порты</p>
+            </div>
+            <div class="radar" aria-hidden="true">
+              <span class="sweep"></span>
+              <span class="blip b1"></span>
+              <span class="blip b2"></span>
+              <span class="blip b3"></span>
+            </div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi"><b id="kpiHosts">3</b><span>Хосты</span></div>
+            <div class="kpi"><b id="kpiPorts">17</b><span>Порты</span></div>
+            <div class="kpi"><b id="kpiFindings">7</b><span>Находки</span></div>
+            <div class="kpi risk"><b id="kpiRisk">62</b><span>Риск /100</span></div>
+            <div class="kpi"><b id="kpiTime">12:41</b><span>Обновлено</span></div>
+          </div>
+
+          <div class="risk-track" role="img" aria-label="Уровень риска 62 из 100">
+            <i id="riskFill" style="width:62%"></i>
+          </div>
+
+          <h2 class="mod-group-title">Инструменты</h2>
+          <div class="mod-grid">
+            <div class="module" role="button" tabindex="0" data-goto="scan">
+              <span class="mod-ic" data-icon="scan" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Сканирование</h3>
+                <p>Порты, сервисы и баннеры этой или удалённой машины</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+            <div class="module" role="button" tabindex="0" data-goto="protocols">
+              <span class="mod-ic" data-icon="protocols" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Протоколы</h3>
+                <p>DNS, SNMP, SMB, TLS и трассировка пути</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+            <div class="module" role="button" tabindex="0" data-goto="web">
+              <span class="mod-ic" data-icon="web" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Web</h3>
+                <p>Прокси, история запросов и декодер нагрузок</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+            <div class="module" role="button" tabindex="0" data-goto="wireless">
+              <span class="mod-ic" data-icon="wireless" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Wi-Fi / BT</h3>
+                <p>Соседние сети, устройства и скрытые точки доступа</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+          </div>
+
+          <h2 class="mod-group-title">Обучение</h2>
+          <div class="mod-grid">
+            <div class="module" role="button" tabindex="0" data-goto="lab">
+              <span class="mod-ic" data-icon="lab" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Лаборатория</h3>
+                <p>Учебные задания с подсказками и проверкой</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+            <div class="module" role="button" tabindex="0" data-goto="rules">
+              <span class="mod-ic" data-icon="rules" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Правила</h3>
+                <p>Готовые и свои проверки в JSON</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+            <div class="module" role="button" tabindex="0" data-goto="plugins">
+              <span class="mod-ic" data-icon="plugins" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Плагины</h3>
+                <p>Дополнительные проверки из подключаемых файлов</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+          </div>
+
+          <h2 class="mod-group-title">Итог</h2>
+          <div class="mod-grid">
+            <div class="module wide" role="button" tabindex="0" data-goto="findings">
+              <span class="mod-ic" data-icon="findings" aria-hidden="true"></span>
+              <div class="mod-body">
+                <h3>Находки</h3>
+                <p>Результаты проверки, уровень риска и советы, что исправить</p>
+              </div>
+              <span class="open">Открыть</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Сканирование ═══════════════════════════════ -->
+        <section class="screen" id="screen-scan" data-title="Сканирование" data-crumb="OrcaAudit / Инструменты / Сканирование" aria-label="Сканирование">
+          <div class="wizard-head">
+            <span class="step-label" id="stepLabel">Шаг 1 из 3 · Цель</span>
+            <button class="btn ghost" type="button" id="wizBack" disabled>Назад</button>
+            <button class="btn primary" type="button" id="wizNext">Далее</button>
+          </div>
+
+          <div class="wstep is-active" id="wstep-0">
+            <div class="scan-columns">
+              <div>
+                <div class="form-rows">
+                  <label class="frow">
+                    <span class="lbl">Цель</span>
+                    <input class="input" id="scanTarget" type="text" placeholder="Оставьте пустым — эта машина">
+                  </label>
+                  <p class="screen-sub" style="margin:-2px 0 4px 160px">IP, домен, CIDR, диапазон или @файл — другая система</p>
+                  <label class="frow">
+                    <span class="lbl">Порты</span>
+                    <input class="input" id="scanPorts" type="text" value="1-1024, 3306, 5432, 6379, 8080, 8443">
+                  </label>
+                  <label class="frow">
+                    <span class="lbl">Исключить</span>
+                    <input class="input" id="scanExclude" type="text" value="9100, 10050">
+                  </label>
+                  <label class="frow">
+                    <span class="lbl">Таймаут, мс</span>
+                    <input class="input" id="scanTimeout" type="number" value="900" min="100" step="100">
+                  </label>
+                  <label class="frow">
+                    <span class="lbl">Потоки</span>
+                    <input class="input" id="scanThreads" type="number" value="64" min="1" max="512">
+                  </label>
+                </div>
+
+                <div class="group" style="margin-top:16px">
+                  <span class="legend">Адреса</span>
+                  <p class="screen-sub" style="margin-top:0">Петлевой адрес и IPv4-адреса активных сетевых адаптеров этой машины. Отметьте те, которые нужно проверить.</p>
+                  <div class="addr-list">
+                    <label class="check"><input type="checkbox" checked>127.0.0.1</label>
+                    <label class="check"><input type="checkbox" checked>192.168.1.10 <span class="pill">eth0</span></label>
+                    <label class="check"><input type="checkbox" checked>10.0.2.15 <span class="pill">wlan0</span></label>
+                  </div>
+                  <button class="btn sm" type="button" id="refreshAddr">Обновить адреса</button>
+                </div>
+
+                <div class="group">
+                  <span class="legend">Разрешение</span>
+                  <label class="check"><input type="checkbox" id="permCheck" checked>Разрешение на тестирование получено</label>
+                  <p class="screen-sub" style="margin:8px 0 0">Удалённую систему можно проверять только с разрешения владельца. Кто выдал разрешение и на какую область, записывается в рабочем пространстве раздела «Лаборатория» и попадает в отчёт.</p>
+                </div>
+              </div>
+
+              <div class="preview-panel">
+                <h3>Предпросмотр</h3>
+                <p class="preview-text" id="previewSummary">Цель: <b>эта машина</b><br>Порты: 1–1024, 3306, 5432, 6379, 8080, 8443<br>Исключено: 9100, 10050</p>
+                <h3 class="second">Команда сканирования</h3>
+                <pre class="preview-cmd js-cmd">orcaaudit scan --local --ports 1-1024,3306,5432,6379,8080,8443 --exclude 9100,10050 --timeout 900 --threads 64</pre>
+                <p class="ready" id="readyNote">Готово к запуску · права root</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wstep" id="wstep-1">
+            <div class="scan-columns">
+              <div>
+                <div class="group" style="margin-top:0">
+                  <span class="legend">Методы</span>
+                  <div class="methods-grid">
+                    <label class="check"><input type="checkbox" checked>Проверка ICMP</label>
+                    <label class="check"><input type="checkbox" checked>SYN-скан (права root)</label>
+                    <label class="check"><input type="checkbox">UDP-скан</label>
+                    <label class="check"><input type="checkbox" checked>Баннеры и версии</label>
+                    <label class="check"><input type="checkbox" checked>ОС по TTL</label>
+                    <label class="check"><input type="checkbox" checked>Веб-заголовки</label>
+                  </div>
+                </div>
+
+                <div class="group">
+                  <span class="legend">Проверки</span>
+                  <div class="methods-grid">
+                    <label class="check"><input type="checkbox" checked>TLS-сертификат</label>
+                    <label class="check"><input type="checkbox" checked>SMB</label>
+                    <label class="check"><input type="checkbox">SNMP</label>
+                    <label class="check"><input type="checkbox" checked>Известные CVE по баннеру</label>
+                  </div>
+                </div>
+
+                <div class="group">
+                  <span class="legend">Режим</span>
+                  <label class="check"><input type="checkbox" id="safeMode">Безопасный режим</label>
+                  <p class="screen-sub" style="margin:8px 0 0">Только TCP connect и ICMP: без SYN/UDP, баннеров и активных проверок.</p>
+                </div>
+              </div>
+
+              <div class="preview-panel">
+                <h3>Предпросмотр</h3>
+                <p class="preview-text" id="previewSummary2">Цель: <b>эта машина</b><br>Методы: ICMP, SYN, баннеры, TTL, HTTP<br>Проверки: TLS, SMB, CVE</p>
+                <h3 class="second">Команда сканирования</h3>
+                <pre class="preview-cmd js-cmd">orcaaudit scan --local --ports 1-1024,3306,5432,6379,8080,8443 --exclude 9100,10050 --timeout 900 --threads 64 --syn --banners --os-ttl --web-headers --checks tls,smb,cve</pre>
+                <p class="ready" id="readyNote2">Готово к запуску · права root</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="wstep" id="wstep-2">
+            <div class="progress-row">
+              <div class="progress"><i id="scanFill"></i><span id="scanPct">0%</span></div>
+              <button class="btn primary" type="button" id="scanStart">Сканировать</button>
+              <button class="btn danger" type="button" id="scanStop" disabled>Остановить</button>
+            </div>
+            <p class="screen-sub" id="scanHint" style="margin:8px 0 0">Нажмите «Сканировать» — результат появится через пару секунд.</p>
+
+            <div class="result-table-wrap" style="margin-top:10px">
+              <div class="table-scroll" style="max-height:330px">
+                <table class="data-table" aria-label="Результаты сканирования портов">
+                  <thead>
+                    <tr><th>Хост</th><th>Порт</th><th>Прото</th><th>Статус</th><th>Сервис</th><th>Версия</th><th>Баннер</th></tr>
+                  </thead>
+                  <tbody id="scanRows">
+                    <tr class="empty-row"><td colspan="7">Результатов пока нет</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <pre class="port-detail" id="portDetail">Детали порта: выберите строку в таблице.</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Протоколы ══════════════════════════════════ -->
+        <section class="screen" id="screen-protocols" data-title="Протоколы" data-crumb="OrcaAudit / Инструменты / Протоколы" aria-label="Протоколы">
+          <div class="seg" role="tablist" aria-label="Протоколы">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-ptab="dns">DNS</button>
+            <button type="button" role="tab" aria-selected="false" data-ptab="snmp">SNMP</button>
+            <button type="button" role="tab" aria-selected="false" data-ptab="smb">SMB</button>
+            <button type="button" role="tab" aria-selected="false" data-ptab="tls">TLS</button>
+            <button type="button" role="tab" aria-selected="false" data-ptab="trace">Traceroute</button>
+          </div>
+
+          <div class="tab-pane is-active" data-pane="dns">
+            <div class="info-banner">Запрос записи у выбранного DNS-сервера. Ответ разбирается по полям: тип, TTL и значение.</div>
+            <div class="request-bar">
+              <label class="field"><span class="field-label">Сервер</span><input class="input" id="dnsServer" value="8.8.8.8"></label>
+              <label class="field wide"><span class="field-label">Имя</span><input class="input" id="dnsName" value="example.org"></label>
+              <label class="field"><span class="field-label">Тип</span>
+                <select class="select" id="dnsType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option></select>
+              </label>
+              <button class="btn primary" type="button" data-run="dns">Выполнить</button>
+            </div>
+            <div class="result-panel">
+              <div class="result-head"><h3>Ответ сервера</h3><span class="spacer"></span><span class="pill" id="dnsStatus">ожидание</span></div>
+              <pre class="output" id="dnsOut" data-empty="Здесь появится разобранный ответ DNS."></pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="snmp">
+            <div class="info-banner">SNMPv1 GET: OID запрашивается через сообщество. BER-ответ разбирается по полям.</div>
+            <div class="request-bar">
+              <label class="field"><span class="field-label">Цель</span><input class="input" id="snmpTarget" value="192.168.1.10"></label>
+              <label class="field"><span class="field-label">Community</span><input class="input" id="snmpCommunity" value="public"></label>
+              <label class="field wide"><span class="field-label">OID (корень системы)</span><input class="input" id="snmpOid" value="1.3.6.1.2.1.1.1.0"></label>
+              <button class="btn primary" type="button" data-run="snmp">Выполнить</button>
+            </div>
+            <div class="result-panel">
+              <div class="result-head"><h3>Ответ SNMP</h3><span class="spacer"></span><span class="pill" id="snmpStatus">ожидание</span></div>
+              <pre class="output" id="snmpOut" data-empty="Здесь появится значение OID и расшифровка BER."></pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="smb">
+            <div class="info-banner">SMB NEGOTIATE: согласование диалекта, список поддерживаемых диалектов и подпись.</div>
+            <div class="request-bar">
+              <label class="field wide"><span class="field-label">Цель</span><input class="input" id="smbTarget" value="192.168.1.10"></label>
+              <label class="field"><span class="field-label">Порт</span><input class="input" id="smbPort" value="445"></label>
+              <button class="btn primary" type="button" data-run="smb">Проверить</button>
+            </div>
+            <div class="result-panel">
+              <div class="result-head"><h3>Диалекты и подпись</h3><span class="spacer"></span><span class="pill" id="smbStatus">ожидание</span></div>
+              <pre class="output" id="smbOut" data-empty="Здесь появится результат согласования SMB."></pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="tls">
+            <div class="info-banner">TLS: только handshake и данные сертификата — без MITM и подмены трафика.</div>
+            <div class="request-bar">
+              <label class="field wide"><span class="field-label">Цель</span><input class="input" id="tlsTarget" value="example.org"></label>
+              <label class="field"><span class="field-label">Порт</span><input class="input" id="tlsPort" value="443"></label>
+              <button class="btn primary" type="button" data-run="tls">Проверить</button>
+            </div>
+            <div class="result-panel">
+              <div class="result-head"><h3>Сертификат и параметры</h3><span class="spacer"></span><span class="pill" id="tlsStatus">ожидание</span></div>
+              <pre class="output" id="tlsOut" data-empty="Здесь появится цепочка сертификатов и срок действия."></pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="trace">
+            <div class="info-banner">Traceroute: ICMP TTL — техника ответа на каждом узле пути.</div>
+            <div class="request-bar">
+              <label class="field wide"><span class="field-label">Цель</span><input class="input" id="traceTarget" value="8.8.8.8"></label>
+              <label class="field"><span class="field-label">Максимум хопов</span><input class="input" id="traceHops" value="16"></label>
+              <button class="btn primary" type="button" data-run="trace">Трассировать</button>
+            </div>
+            <div class="result-panel">
+              <div class="result-head"><h3>Путь до цели</h3><span class="spacer"></span><span class="pill" id="traceStatus">ожидание</span></div>
+              <pre class="output" id="traceOut" data-empty="Здесь появится список узлов и задержки."></pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Web ════════════════════════════════════════ -->
+        <section class="screen" id="screen-web" data-title="Web" data-crumb="OrcaAudit / Инструменты / Web" aria-label="Web">
+          <div class="seg" role="tablist" aria-label="Инструменты Web">
+            <button type="button" class="is-active" role="tab" aria-selected="true" data-wtab="proxy">Прокси</button>
+            <button type="button" role="tab" aria-selected="false" data-wtab="requests">Запросы</button>
+            <button type="button" role="tab" aria-selected="false" data-wtab="decoder">Декодер</button>
+          </div>
+
+          <div class="tab-pane is-active" data-wpane="proxy">
+            <div class="proxy-controls">
+              <span class="inline-field">Адрес прокси <input class="input" id="proxyAddr" value="127.0.0.1"></span>
+              <span class="inline-field">Порт <input class="input port" id="proxyPort" value="8080"></span>
+              <button class="btn primary" type="button" id="proxyToggle">Запустить</button>
+              <span class="proxy-stats" id="proxyStats">0 запросов · 0 Б</span>
+            </div>
+            <div class="proxy-cols">
+              <div>
+                <div class="subhead"><h3>Перехваченные запросы</h3><span class="spacer"></span>
+                  <button class="btn sm ghost" type="button" id="proxyClear">Очистить</button>
+                </div>
+                <div class="capture-list" id="captureList">
+                  <div class="capture-empty">Прокси остановлен. Запустите его, чтобы увидеть трафик.</div>
+                </div>
+              </div>
+              <div class="editors">
+                <div class="editor-box">
+                  <h4>Запрос</h4>
+                  <textarea class="textarea" id="proxyReq" spellcheck="false" aria-label="Запрос"></textarea>
+                </div>
+                <div class="editor-box">
+                  <h4>Ответ</h4>
+                  <textarea class="textarea" id="proxyResp" spellcheck="false" aria-label="Ответ"></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-wpane="requests">
+            <div class="info-banner">Повтор запроса из истории: метод, адрес, заголовки и тело. Ответ сохраняется рядом с исходным.</div>
+            <div class="request-bar">
+              <label class="field"><span class="field-label">Метод</span>
+                <select class="select" id="reqMethod"><option>GET</option><option>POST</option><option>PUT</option><option>DELETE</option></select>
+              </label>
+              <label class="field wide"><span class="field-label">Адрес</span><input class="input" id="reqUrl" value="https://example.org/api/v1/users"></label>
+              <button class="btn primary" type="button" id="reqSend">Отправить</button>
+            </div>
+            <div class="subhead"><h3>История</h3><span class="spacer"></span><span class="pill" id="reqCount">4 запроса</span></div>
+            <div class="table-scroll" style="max-height:290px">
+              <table class="mini-table" aria-label="История запросов">
+                <thead><tr><th>Метод</th><th>Адрес</th><th>Статус</th><th>Время</th><th>Размер</th></tr></thead>
+                <tbody id="reqRows">
+                  <tr data-req="0"><td>GET</td><td>/api/v1/users</td><td class="status-ok">200</td><td>84 мс</td><td>1,8 КБ</td></tr>
+                  <tr data-req="1"><td>POST</td><td>/api/v1/login</td><td class="status-ok">201</td><td>132 мс</td><td>412 Б</td></tr>
+                  <tr data-req="2"><td>GET</td><td>/admin/config.php</td><td class="status-warn">403</td><td>61 мс</td><td>287 Б</td></tr>
+                  <tr data-req="3"><td>GET</td><td>/.env</td><td class="status-bad">404</td><td>38 мс</td><td>196 Б</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="result-panel" style="margin-top:10px">
+              <div class="result-head"><h3>Ответ</h3><span class="spacer"></span><span class="pill info" id="reqStatus">200 OK</span></div>
+              <pre class="output" id="reqOut" style="min-height:150px;max-height:220px">{
+  "users": [
+    { "id": 1, "login": "admin", "role": "owner" },
+    { "id": 2, "login": "auditor", "role": "viewer" }
+  ],
+  "total": 2
+}</pre>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-wpane="decoder">
+            <div class="info-banner">Декодер понимает Base64, URL-кодирование, HTML-сущности и HEX. Работает локально, без отправки данных.</div>
+            <div class="decoder-bar">
+              <label class="field"><span class="field-label">Формат</span>
+                <select class="select" id="decType">
+                  <option value="b64">Base64</option>
+                  <option value="url">URL-кодирование</option>
+                  <option value="html">HTML-сущности</option>
+                  <option value="hex">HEX</option>
+                </select>
+              </label>
+              <button class="btn primary" type="button" id="decDecode">Декодировать</button>
+              <button class="btn" type="button" id="decEncode">Кодировать</button>
+              <button class="btn ghost" type="button" id="decSample">Пример</button>
+            </div>
+            <div class="decoder-grid">
+              <div class="editor-box">
+                <h4>Вход</h4>
+                <textarea class="textarea" id="decIn" spellcheck="false" style="min-height:190px">SGVsbG8sIE9yY2FBdWRpdCE=</textarea>
+              </div>
+              <div class="editor-box">
+                <h4>Результат</h4>
+                <textarea class="textarea" id="decOut" spellcheck="false" readonly style="min-height:190px"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Wi-Fi / BT ═════════════════════════════════ -->
+        <section class="screen" id="screen-wireless" data-title="Wi-Fi / BT" data-crumb="OrcaAudit / Инструменты / Wi-Fi / BT" aria-label="Wi-Fi и Bluetooth">
+          <div class="wireless-head">
+            <p>Обзор рядом работающих сетей: Wi-Fi и Bluetooth. Скрытые (приватные) сети видны по запросу адаптера и сохранённым профилям.</p>
+            <button class="btn primary" type="button" id="wifiScan">Сканировать</button>
+          </div>
+
+          <div class="wireless-controls">
+            <label class="inline-field" style="display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px">
+              Адаптер
+              <select class="select" id="wifiAdapter" style="width:150px;height:32px">
+                <option>wlan0 · Intel AX200</option>
+                <option>wlan1 · TP-Link Archer</option>
+              </select>
+            </label>
+            <span class="status" id="wifiStatus">Последнее сканирование: 12:38 · найдено 5 сетей, 2 устройства</span>
+            <button class="btn sm ghost" type="button" id="wifiSaved">Сохранённые сети</button>
+          </div>
+
+          <div class="wireless-grid">
+            <div class="panel">
+              <h3>Wi-Fi сети</h3>
+              <div class="table-scroll" style="max-height:340px">
+                <table class="data-table" id="wifiTable" aria-label="Wi-Fi сети">
+                  <thead><tr><th>SSID</th><th>BSSID</th><th>Канал</th><th>Сигнал</th><th>Защита</th></tr></thead>
+                  <tbody>
+                    <tr><td>OrcaLab</td><td class="mono">A4:2B:8C:11:09:31</td><td>36</td><td><span class="pill ok">−42 dBm</span></td><td>WPA2</td></tr>
+                    <tr><td>OrcaLab-Guest</td><td class="mono">A4:2B:8C:11:09:32</td><td>36</td><td><span class="pill ok">−55 dBm</span></td><td>WPA2</td></tr>
+                    <tr><td>TP-LINK_4F2A</td><td class="mono">6C:5A:B0:44:4F:2A</td><td>6</td><td><span class="pill warn">−67 dBm</span></td><td>WPA2</td></tr>
+                    <tr><td>MTS_Home</td><td class="mono">F8:1A:67:03:BE:10</td><td>11</td><td><span class="pill warn">−74 dBm</span></td><td>WPA/WPA2</td></tr>
+                    <tr><td>‹скрытая›</td><td class="mono">00:11:22:33:44:55</td><td>1</td><td><span class="pill danger">−86 dBm</span></td><td>WPA2</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="hint">Скрытые сети определяются по ответу адаптера на probe-запрос и сохранённым профилям.</p>
+            </div>
+
+            <div class="panel">
+              <h3>Bluetooth устройства</h3>
+              <div class="table-scroll" style="max-height:340px">
+                <table class="data-table" id="btTable" aria-label="Bluetooth устройства">
+                  <thead><tr><th>Устройство</th><th>Адрес</th><th>Тип</th><th>RSSI</th></tr></thead>
+                  <tbody>
+                    <tr><td>JBL Flip 5</td><td class="mono">C4:7C:8D:22:1A:90</td><td>Аудио</td><td><span class="pill ok">−48</span></td></tr>
+                    <tr><td>Logitech MX Keys</td><td class="mono">34:88:5D:0A:BC:71</td><td>Ввод</td><td><span class="pill ok">−61</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="hint">Режим discovery выключается автоматически после сканирования.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Лаборатория ═══════════════════════════════ -->
+        <section class="screen" id="screen-lab" data-title="Лаборатория" data-crumb="OrcaAudit / Обучение / Лаборатория" aria-label="Лаборатория">
+          <div class="lab-top">
+            <span class="lab-count" id="labCount">Выполнено: 2 из 4</span>
+            <span class="pill info">учебный режим</span>
+            <button class="btn" type="button" id="labSave">Сохранить workspace</button>
+          </div>
+          <div class="progress lab" style="margin-bottom:12px"><i id="labFill" style="width:50%"></i></div>
+
+          <div class="lab-layout">
+            <div class="lab-list" id="labList">
+              <button type="button" class="lab-item is-active" data-lab="0"><span class="num">01</span>Открытые порты<span class="done" hidden>✓</span></button>
+              <button type="button" class="lab-item" data-lab="1"><span class="num">02</span>Версии сервисов<span class="done" hidden>✓</span></button>
+              <button type="button" class="lab-item" data-lab="2"><span class="num">03</span>Слабые места TLS<span class="done" hidden>✓</span></button>
+              <button type="button" class="lab-item" data-lab="3"><span class="num">04</span>Своё правило проверки<span class="done" hidden>✓</span></button>
+            </div>
+
+            <div class="lab-detail">
+              <h3 id="labTitle">Открытые порты</h3>
+              <p id="labText">Найдите все открытые TCP-порты в диапазоне 1–1024 на этой машине. Не используйте SYN-скан: нужен обычный connect, чтобы задание прошло на непривилегированном запуске.</p>
+              <div class="hint-box" id="labHint">Подсказка: в разделе «Сканирование» оставьте цель пустой, укажите порты 1–1024 и выключите SYN-скан.</div>
+              <div class="lab-meta">
+                <span>Цель: <code id="labGoal">127.0.0.1</code></span>
+                <span>Сложность: <code id="labLevel">начальная</code></span>
+                <span>Время: <code id="labTime">~2 мин</code></span>
+              </div>
+
+              <div class="group" style="margin-top:14px">
+                <span class="legend">Рабочее пространство</span>
+                <div class="ws-grid">
+                  <label><span class="field-label">Кто выдал разрешение</span><input class="input" placeholder="Имя и должность" value="Учебный стенд OrcaAudit"></label>
+                  <label><span class="field-label">Область</span><input class="input" value="127.0.0.1, локальная сеть"></label>
+                  <label><span class="field-label">Срок</span><input class="input" value="до 31.12.2026"></label>
+                  <label><span class="field-label">Заметки</span><input class="input" placeholder="Необязательно"></label>
+                </div>
+              </div>
+
+              <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn primary" type="button" id="labCheck">Проверить</button>
+                <button class="btn ghost" type="button" id="labNext">Следующее задание</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ═══ Правила ════════════════════════════════════ -->
+        <section class="screen" id="screen-rules" data-title="Правила" data-crumb="OrcaAudit / Обучение / Правила" aria-label="Правила проверок">
+          <div class="rules-layout">
+            <div>
+              <div class="rules-toolbar">
+                <input class="input" id="ruleSearch" type="search" placeholder="Поиск по ID или названию" style="flex:1 1 180px;width:auto">
+                <select class="select" id="ruleFilter" style="width:140px">
+                  <option value="all">Все уровни</option>
+                  <option value="critical">Критический</option>
+                  <option value="high">Высокий</option>
+                  <option value="medium">Средний</option>
+                  <option value="low">Низкий</option>
+                </select>
+                <button class="btn sm" type="button" id="ruleNew">Новое</button>
+              </div>
+              <div class="table-scroll" style="max-height:360px">
+                <table class="data-table rules-table" id="rulesTable" aria-label="Правила проверок">
+                  <thead><tr><th>ID</th><th>Уровень</th><th>Порт</th><th>Что ищем</th></tr></thead>
+                  <tbody>
+                    <tr class="rules-table-row is-active" data-rule="0"><td class="mono">VSFTPD-234</td><td><span class="pill danger">критический</span></td><td class="mono">21</td><td class="mono">vsftpd 2\.3\.4</td></tr>
+                    <tr class="rules-table-row" data-rule="1"><td class="mono">SSH-OLD</td><td><span class="pill warn">высокий</span></td><td class="mono">22</td><td class="mono">openssh_[34]\.</td></tr>
+                    <tr class="rules-table-row" data-rule="2"><td class="mono">WEB-OLD</td><td><span class="pill warn">высокий</span></td><td class="mono">80,8080</td><td class="mono">apache/1\.</td></tr>
+                    <tr class="rules-table-row" data-rule="3"><td class="mono">SMB-V1</td><td><span class="pill info">средний</span></td><td class="mono">445</td><td class="mono">smb</td></tr>
+                    <tr class="rules-table-row" data-rule="4"><td class="mono">INFO-LEAK</td><td><span class="pill">низкий</span></td><td class="mono">80,8080</td><td class="mono">x-powered-by</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="hint" style="margin-top:8px">Выберите правило, чтобы изменить его справа. Изменения применяются к следующему сканированию.</p>
+            </div>
+
+            <div>
+              <div class="rule-form">
+                <label class="full"><span class="field-label">ID</span><input class="input" id="ruleId" value="VSFTPD-234"></label>
+                <label class="full"><span class="field-label">Название</span><input class="input" id="ruleTitle" value="Обнаружен vsftpd 2.3.4 (известный бэкдор)"></label>
+                <label><span class="field-label">Уровень</span>
+                  <select class="select" id="ruleSeverity">
+                    <option value="critical">Критический</option>
+                    <option value="high">Высокий</option>
+                    <option value="medium">Средний</option>
+                    <option value="low">Низкий</option>
+                    <option value="info">Инфо</option>
+                  </select>
+                </label>
+                <label><span class="field-label">Порты</span><input class="input" id="rulePorts" value="21"></label>
+                <label class="full"><span class="field-label">Регулярное выражение баннера</span><input class="input" id="ruleRegex" value="vsftpd 2\.3\.4"></label>
+                <label class="full"><span class="field-label">Рекомендация</span><textarea class="textarea" id="ruleReco" style="min-height:72px">Немедленно обновить FTP-сервер</textarea></label>
+                <div class="full" style="display:flex;gap:8px;flex-wrap:wrap">
+                  <button class="btn primary" type="button" id="ruleSave">Сохранить</button>
+                  <button class="btn danger" type="button" id="ruleDelete">Удалить</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="json-box">
+            <div class="json-head">
+              <h3>JSON правила</h3>
+              <span class="spacer"></span>
+              <button class="btn sm ghost" type="button" id="ruleCheckJson">Проверить JSON</button>
+              <button class="btn sm ghost" type="button" id="ruleCopyJson">Копировать</button>
+            </div>
+            <textarea class="json-out" id="ruleJson" spellcheck="false" aria-label="JSON правила"></textarea>
+            <div class="json-status" id="ruleJsonStatus">Синтаксис проверен</div>
+          </div>
+        </section>
+
+        <!-- ═══ Плагины ════════════════════════════════════ -->
+        <section class="screen" id="screen-plugins" data-title="Плагины" data-crumb="OrcaAudit / Обучение / Плагины" aria-label="Плагины">
+          <div class="path-bar">
+            <svg class="folder" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>
+            <code>C:\Users\demo\.orcaaudit\plugins</code>
+            <button class="btn sm ghost" type="button" id="pluginOpen">Открыть папку</button>
+            <button class="btn sm" type="button" id="pluginReload">Обновить</button>
+          </div>
+
+          <div class="table-scroll">
+            <table class="data-table" aria-label="Подключённые плагины">
+              <thead><tr><th>Плагин</th><th>Версия</th><th>Автор</th><th>Проверок</th><th>Состояние</th></tr></thead>
+              <tbody id="pluginRows">
+                <tr class="plugin-row"><td class="mono">web-headers</td><td>1.2.0</td><td>OrcaAudit</td><td>3</td><td><button class="plugin-toggle on" type="button" aria-pressed="true">вкл</button></td></tr>
+                <tr class="plugin-row"><td class="mono">tls-expiry</td><td>1.0.4</td><td>OrcaAudit</td><td>1</td><td><button class="plugin-toggle on" type="button" aria-pressed="true">вкл</button></td></tr>
+                <tr class="plugin-row"><td class="mono">smb-signing</td><td>0.9.1</td><td>community</td><td>2</td><td><button class="plugin-toggle" type="button" aria-pressed="false">выкл</button></td></tr>
+                <tr class="plugin-row"><td class="mono">dns-zonewalk</td><td>0.4.0</td><td>community</td><td>1</td><td><button class="plugin-toggle on" type="button" aria-pressed="true">вкл</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="plugin-log">
+            <div class="subhead"><h3>Журнал плагинов</h3><span class="spacer"></span><span class="pill ok">4 загружено</span></div>
+            <div class="result-panel">
+              <pre class="output" id="pluginLog">[12:38:02] web-headers 1.2.0 — загружен (3 проверки)
+[12:38:02] tls-expiry 1.0.4 — загружен (1 проверка)
+[12:38:02] dns-zonewalk 0.4.0 — загружен (1 проверка)
+[12:38:02] smb-signing 0.9.1 — отключён в настройках</pre>
+            </div>
+          </div>
+
+          <div class="hint-box plugins">
+            Плагин — отдельная библиотека (<code>.dll</code> в Windows, <code>.so</code> в Linux) с функцией <code>orcaaudit_plugin_init</code>. Положите файл в папку выше и нажмите «Обновить». Плагины выполняются в процессе приложения: загружайте только те, которым доверяете.
+          </div>
+        </section>
+
+        <!-- ═══ Находки ════════════════════════════════════ -->
+        <section class="screen" id="screen-findings" data-title="Находки" data-crumb="OrcaAudit / Итог / Находки" aria-label="Находки">
+          <div class="findings-head">
+            <select class="select" id="findingsFilter" aria-label="Фильтр по уровню">
+              <option value="all">Все уровни</option>
+              <option value="critical">Критический</option>
+              <option value="high">Высокий</option>
+              <option value="medium">Средний</option>
+              <option value="low">Низкий</option>
+              <option value="info">Инфо</option>
+            </select>
+            <span class="pill" id="findingsCount">7 находок</span>
+            <div class="bars" aria-hidden="true">
+              <i style="height:18px"></i><i style="height:26px;background:#F87171"></i><i style="height:22px;background:#FB923C"></i><i style="height:12px;background:#FACC15"></i><i style="height:8px;background:#38BDF8"></i><i style="height:15px"></i>
+            </div>
+          </div>
+
+          <div class="findings-wrap">
+            <div class="table-scroll" style="max-height:480px">
+              <table class="findings-table" aria-label="Найденные проблемы">
+                <thead><tr><th>ID</th><th>Название</th><th>Хост</th><th>Порт</th><th>Уровень</th></tr></thead>
+                <tbody id="findingsBody">
+                  <tr class="group-row" data-group="critical"><td colspan="5">Критический · 1</td></tr>
+                  <tr class="finding-row" data-sev="critical" data-finding="0"><td class="id">VSFTPD-234</td><td>Обнаружен vsftpd 2.3.4 (известный бэкдор)</td><td>192.168.1.10</td><td>21</td><td><span class="sev critical">критический</span></td></tr>
+                  <tr class="group-row" data-group="high"><td colspan="5">Высокий · 2</td></tr>
+                  <tr class="finding-row" data-sev="high" data-finding="1"><td class="id">SSH-OLD</td><td>Устаревшая версия OpenSSH</td><td>10.0.2.15</td><td>22</td><td><span class="sev high">высокий</span></td></tr>
+                  <tr class="finding-row" data-sev="high" data-finding="2"><td class="id">WEB-OLD</td><td>Устаревший веб-сервер</td><td>192.168.1.10</td><td>80</td><td><span class="sev high">высокий</span></td></tr>
+                  <tr class="group-row" data-group="medium"><td colspan="5">Средний · 1</td></tr>
+                  <tr class="finding-row" data-sev="medium" data-finding="3"><td class="id">SMB-V1</td><td>Доступен SMB: возможно включён SMBv1</td><td>192.168.1.10</td><td>445</td><td><span class="sev medium">средний</span></td></tr>
+                  <tr class="group-row" data-group="low"><td colspan="5">Низкий · 2</td></tr>
+                  <tr class="finding-row" data-sev="low" data-finding="4"><td class="id">INFO-LEAK</td><td>Раскрывается технология через X-Powered-By</td><td>192.168.1.10</td><td>8080</td><td><span class="sev low">низкий</span></td></tr>
+                  <tr class="finding-row" data-sev="low" data-finding="5"><td class="id">MYSQL-BANNER</td><td>Раскрыта версия MySQL</td><td>10.0.2.15</td><td>3306</td><td><span class="sev low">низкий</span></td></tr>
+                  <tr class="group-row" data-group="info"><td colspan="5">Инфо · 1</td></tr>
+                  <tr class="finding-row" data-sev="info" data-finding="6"><td class="id">UDP-OPEN</td><td>Открыт UDP-порт SNMP</td><td>192.168.1.10</td><td>161</td><td><span class="sev info">инфо</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="finding-detail" id="findingDetail">
+            <h3>Обнаружен vsftpd 2.3.4 (известный бэкдор)</h3>
+            <div class="meta"><span>ID: VSFTPD-234</span><span>Уровень: критический</span><span>Хост: 192.168.1.10</span><span>Порт: 21/tcp</span></div>
+            <p>Баннер FTP-сервера содержит строку <b>vsftpd 2.3.4</b>. В этой версии был внедрён бэкдор: специальная последовательность в имени пользователя открывала командную оболочку на порту 6200.</p>
+            <p style="color:var(--muted);font-size:12px"><b>Доказательства:</b> <span class="mono">220 (vsFTPd 2.3.4)</span></p>
+            <div class="reco">Рекомендация: Немедленно обновить FTP-сервер</div>
+          </div>
+        </section>
+
+      </div><!-- /screens -->
+    </div><!-- /app-work -->
+
+    <!-- ── Статусная строка ──────────────────────────────── -->
+    <footer class="app-status">
+      <span id="statusText" aria-live="polite">Готово · демонстрационный режим</span>
+      <span class="spacer"></span>
+      <span class="pill" title="Это не настоящее приложение">данные показательные</span>
+      <button type="button" id="logToggle" aria-pressed="false">Журнал</button>
+    </footer>
+
+    <!-- ── Журнал ────────────────────────────────────────── -->
+    <div class="log-dock" id="logDock">
+      <div class="log-head">
+        <h3>Журнал</h3>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" type="button" id="logClear">Очистить</button>
+        <button class="btn sm ghost" type="button" id="logClose" aria-label="Закрыть журнал">×</button>
+      </div>
+      <div class="log-body" id="logBody">
+        <div><span class="t">12:38:01</span><span class="ok">Загружены 4 плагина и 5 правил</span></div>
+        <div><span class="t">12:38:02</span>Проверка прав: root — SYN-скан доступен</div>
+        <div><span class="t">12:38:04</span>Адаптер wlan0: Wi-Fi и Bluetooth готовы</div>
+        <div><span class="t">12:41:17</span><span class="warn">Сканирование 192.168.1.10: найдено 7 замечаний</span></div>
+      </div>
+    </div>
+
+  </div><!-- /demo-app -->
+
+  <!-- ── Модальное окно ──────────────────────────────────── -->
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h2 id="modalTitle">О программе</h2>
+        <button class="btn icon" type="button" id="modalClose" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="assets/js/demo.js" defer></script>
+</body>
+</html>

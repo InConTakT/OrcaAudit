@@ -1,0 +1,44 @@
+# Временные файлы сборки — восстанавливаются build.sh / build.bat
+build/
+build-clion/
+build-static/
+build-linux/
+build-rpm/
+dist/
+bin/
+examples/build/
+examples/plugin/build/
+*.o
+*.a
+*.dll.a
+*.dll
+*.so
+*.rpm
+moc_*.cpp
+qrc_*.h
+ui_*.h
+Makefile
+Makefile.Debug
+Makefile.Release
+*.exe
+
+# Локальные логи, отчёты и база истории проверок
+*.log
+*.jsonl
+*.db
+*.sqlite
+orcaaudit_report.log
+orcaaudit_events.jsonl
+
+# Данные рабочего пространства и настройки IDE
+orcaaudit-workspace.json
+.vscode/
+.idea/
+.clangd/
+*.user
+*.autosave
+
+# Служебные файлы ОС
+Thumbs.db
+desktop.ini
+.DS_Store
